@@ -218,6 +218,7 @@ onMounted(async () => {
 
     <!-- 底部操作栏 -->
     <div class="settings-footer">
+      <span class="settings-hint">主题调整会立即生效</span>
       <el-button type="primary" @click="saveAndClose">
         <el-icon><Check /></el-icon>
         保存设置

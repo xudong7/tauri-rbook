@@ -21,6 +21,7 @@ import {
   Coffee,
   Search,
   Close,
+  Reading,
 } from "@element-plus/icons-vue";
 import type { MenuItem, ReaderStyle } from "../../types/model";
 
@@ -38,7 +39,7 @@ const resizeTimeout = ref<number | null>(null);
 
 const booksPerRow = 6; // 每行固定6本书
 const rowsPerPage = 3; // 每页固定3行
-const gridGap = 10; // 间距（与CSS一致）
+const gridGap = 12; // 间距（与CSS一致）
 const padding = 10; // 内边距（与CSS一致）
 
 // 每页显示的书籍数量
@@ -452,6 +453,7 @@ const openBook = async (filePath: string) => {
         <button
           class="icon-button"
           @click="toggleSearchInput"
+          :class="{ active: showSearchInput }"
           :title="showSearchInput ? '关闭搜索' : '搜索书籍'"
         >
           <el-icon :size="20">
@@ -463,6 +465,9 @@ const openBook = async (filePath: string) => {
       <!-- 搜索输入框 -->
       <div class="search-container" v-if="showSearchInput">
         <div class="search-input-wrapper">
+          <el-icon class="search-input-icon" :size="16">
+            <Search />
+          </el-icon>
           <input
             v-model="searchQuery"
             type="text"
@@ -492,11 +497,15 @@ const openBook = async (filePath: string) => {
         <div>正在加载书籍...</div>
       </div>
       <div v-else-if="books.length === 0" class="empty-state">
-        <p>当前没有书籍</p>
+        <div class="empty-illustration">
+          <el-icon :size="42"><Reading /></el-icon>
+        </div>
+        <p class="empty-title">书架还是空的</p>
+        <p class="empty-subtitle">导入 EPUB 电子书，开始你的阅读</p>
         <div class="empty-state-buttons">
           <button @click="uploadEpub" class="upload-button">
-            <el-icon :size="24"><Upload /></el-icon>
-            上传电子书 (支持多选)
+            <el-icon :size="20"><Upload /></el-icon>
+            上传电子书（支持多选）
           </button>
         </div>
       </div>
@@ -505,13 +514,14 @@ const openBook = async (filePath: string) => {
         v-else-if="sortedBooks.length === 0 && searchQuery.trim()"
         class="empty-state"
       >
-        <p>没有找到匹配的书籍</p>
-        <p style="font-size: 14px; margin-top: 8px">
-          搜索: "{{ searchQuery }}"
-        </p>
+        <div class="empty-illustration empty-illustration--search">
+          <el-icon :size="38"><Search /></el-icon>
+        </div>
+        <p class="empty-title">没有找到匹配的书籍</p>
+        <p class="empty-subtitle">搜索：{{ searchQuery }}</p>
         <div class="empty-state-buttons">
-          <button @click="clearSearch" class="upload-button">
-            <el-icon :size="20"><Close /></el-icon>
+          <button @click="clearSearch" class="ghost-button">
+            <el-icon :size="18"><Close /></el-icon>
             清除搜索
           </button>
         </div>

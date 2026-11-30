@@ -641,12 +641,22 @@ const applyReaderStyle = () => {
             <Coffee v-else />
           </el-icon>
         </button>
-        <button class="icon-button" @click="toggleToc">
+        <button
+          class="icon-button"
+          :class="{ active: showToc }"
+          @click="toggleToc"
+          title="目录"
+        >
           <el-icon :size="20">
             <Expand />
           </el-icon>
         </button>
-        <button class="icon-button" @click="toggleBookmarks">
+        <button
+          class="icon-button"
+          :class="{ active: showBookmarks }"
+          @click="toggleBookmarks"
+          title="书签"
+        >
           <el-icon :size="20">
             <Star />
           </el-icon>

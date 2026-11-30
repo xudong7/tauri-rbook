@@ -4,8 +4,8 @@
   height: 100vh;
   background-color: var(--app-background);
   overflow: hidden;
-  max-height: 100vh; /* 确保不超出视口高度 */
-  transition: background-color 0.3s ease;
+  max-height: 100vh;
+  transition: background-color 0.25s ease;
 }
 
 .menu-toolbar {
@@ -15,14 +15,15 @@
   padding: 8px 16px;
   background-color: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
+  box-shadow: var(--app-toolbar-shadow);
   height: 48px;
   z-index: 100;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   position: relative;
 }
 
-/* macOS: leave room for native traffic lights at the top-left. */
+/* macOS: leave room for the traffic lights at the top-left. */
 .platform-macos .menu-toolbar {
   padding-left: 84px;
 }
@@ -36,23 +37,43 @@
 .left-controls {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   -webkit-app-region: no-drag;
 }
 
 .icon-button {
-  background: none;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: none;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
+  padding: 0;
+  border-radius: 10px;
   color: var(--app-text-secondary);
-  transition: all 0.3s ease;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .icon-button:hover {
-  background-color: var(--app-surface);
+  background-color: var(--app-accent-light);
   color: var(--app-accent);
+}
+
+.icon-button:active {
+  transform: scale(0.94);
+}
+
+.icon-button.active {
+  background-color: var(--app-accent-light);
+  color: var(--app-accent);
+}
+
+.icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .main-container {
@@ -60,9 +81,9 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: calc(100vh - 48px); /* 减去工具栏高度 */
-  min-height: 600px; /* 确保至少有足够的高度容纳两行书籍 */
-  max-height: calc(100vh - 48px); /* 限制最大高度 */
+  height: calc(100vh - 48px);
+  min-height: 600px;
+  max-height: calc(100vh - 48px);
 }
 
 .book-content-area {
@@ -70,20 +91,19 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  justify-content: space-between; /* 确保网格区域和分页控件分布在顶部和底部 */
-  max-height: calc(100vh - 48px); /* 防止内容超出视口高度 */
+  justify-content: space-between;
+  max-height: calc(100vh - 48px);
 }
 
 .book-grid {
   flex: 1;
-  overflow: hidden; /* 移除滚动条 */
+  overflow: hidden;
   display: grid;
-  /* 栅格列和行由JavaScript动态生成 */
-  margin: 0 auto; /* Center the grid */
+  margin: 0 auto;
   width: 100%;
-  max-width: 1600px; /* Prevent too wide layout on large screens */
-  align-content: center; /* Center grid rows vertically */
-  justify-content: center; /* Center grid columns horizontally */
+  max-width: 1600px;
+  align-content: center;
+  justify-content: center;
   box-sizing: border-box;
 }
 
@@ -95,8 +115,9 @@
   height: 100%;
   flex: 1;
   color: var(--app-text-secondary);
-  overflow: hidden; /* 防止出现滚动条 */
-  transition: color 0.3s ease;
+  overflow: hidden;
+  transition: color 0.25s ease;
+  gap: 4px;
 }
 
 .loading-spinner {
@@ -104,16 +125,16 @@
   width: 20px;
   height: 20px;
   border: 2px solid var(--app-border);
-  border-top: 2px solid var(--app-accent);
+  border-top-color: var(--app-accent);
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 0.9s linear infinite;
 }
 
 .loading-spinner.large {
   width: 40px;
   height: 40px;
   border-width: 3px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .empty-state {
@@ -123,47 +144,122 @@
   justify-content: center;
   flex: 1;
   height: 100%;
+  padding: 24px;
   color: var(--app-text-secondary);
-  overflow: hidden; /* 防止出现滚动条 */
-  transition: color 0.3s ease;
+  overflow: hidden;
+  text-align: center;
+  transition: color 0.25s ease;
+}
+
+.empty-illustration {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 28px;
+  color: var(--app-accent);
+  background: linear-gradient(
+    145deg,
+    var(--app-accent-light),
+    var(--app-surface)
+  );
+  border: 1px solid var(--app-accent-border);
+  box-shadow: var(--app-shadow-sm);
+  animation: float-in 0.4s ease both;
+}
+
+.empty-illustration--search {
+  color: var(--app-text-secondary);
+  border-color: var(--app-border);
+  background: var(--app-surface);
+}
+
+.empty-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--app-text-color);
+}
+
+.empty-subtitle {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--app-text-secondary);
+}
+
+.empty-state-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.upload-button,
+.ghost-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .upload-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 10px 20px;
-  background-color: var(--app-accent);
-  color: var(--app-accent-text);
   border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: all 0.3s ease;
+  color: var(--app-accent-text);
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-hover));
+  box-shadow: 0 8px 20px var(--app-accent-shadow);
 }
 
 .upload-button:hover {
-  background-color: var(--app-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px var(--app-accent-shadow-hover);
+}
+
+.upload-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.ghost-button {
+  color: var(--app-text-secondary);
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-sm);
+}
+
+.ghost-button:hover {
+  color: var(--app-accent);
+  border-color: var(--app-accent-border);
+  background-color: var(--app-accent-light);
 }
 
 .book-item {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.3s;
   width: 100%;
-  height: 100%; /* 填充整个单元格 */
-  max-height: 100%; /* 确保不会超出网格单元格 */
-  overflow: hidden; /* 防止内容溢出 */
-  padding: 10px; /* Increased padding for better spacing */
-  border-radius: 10px; /* Rounded corners for the whole item */
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  padding: 8px;
+  border-radius: 16px;
   background-color: transparent;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease, box-shadow 0.24s ease;
 }
 
 .book-item:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   background-color: var(--app-surface);
+  box-shadow: var(--app-shadow-md);
 }
 
 .book-cover {
@@ -171,100 +267,118 @@
   width: auto;
   height: 100%;
   max-width: 100%;
-  background-color: var(--app-surface);
-  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    var(--app-surface),
+    var(--app-surface-disabled)
+  );
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  aspect-ratio: 2/3; /* Standard book cover aspect ratio */
-  margin: 0 auto; /* Center the book cover in its container */
-  transition: all 0.3s ease;
+  aspect-ratio: 2 / 3;
+  margin: 0 auto;
+  box-shadow: var(--app-shadow-sm);
+  transition: box-shadow 0.24s ease;
+}
+
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 -46px 70px rgba(0, 0, 0, 0.05);
+  pointer-events: none;
 }
 
 .book-cover img {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Better for preserving book cover details */
+  object-fit: contain;
   object-position: center;
-  transition: transform 0.3s ease;
   max-height: 100%;
-  background-color: var(--app-background); /* 使用主题背景色 */
+  background-color: var(--app-surface);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-item:hover .book-cover {
+  box-shadow: var(--app-shadow-lg);
 }
 
 .book-item:hover .book-cover img {
-  transform: scale(1.05);
-}
-
-.book-item:hover {
-  color: var(--app-accent);
+  transform: scale(1.035);
 }
 
 /* 分页控件样式 */
 .pagination-footer {
-  height: 80px; /* 固定高度 */
+  height: 72px;
   width: 100%;
-  border-top: 1px solid var(--app-border);
-  background-color: var(--app-surface);
   display: flex;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  overflow: hidden; /* 防止内容溢出 */
-  transition: all 0.3s ease;
+  overflow: hidden;
+  background-color: transparent;
 }
 
 .pagination-controls {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 12px 0;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .pagination-button {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--app-border);
-  background-color: var(--app-surface);
-  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: transparent;
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.3s ease;
   color: var(--app-text-secondary);
+  transition: background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .pagination-button:hover:not(:disabled) {
   color: var(--app-accent);
-  border-color: var(--app-accent-border);
   background-color: var(--app-accent-light);
+}
+
+.pagination-button:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
 .pagination-button:disabled {
   cursor: not-allowed;
   color: var(--app-text-disabled);
-  background-color: var(--app-surface-disabled);
+  background-color: transparent;
 }
 
 .page-selector {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  margin: 0 16px;
+  justify-content: center;
+  min-width: 70px;
+  margin: 0 2px;
 }
 
 .current-page {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--app-text-secondary);
-  margin-bottom: 4px;
-  transition: color 0.3s ease;
-}
-
-.quick-page-nav {
-  display: flex;
-  gap: 4px;
-  margin-top: 4px;
+  transition: color 0.2s ease;
 }
 
 .page-number-button {
@@ -272,10 +386,10 @@
   height: 26px;
   border: 1px solid var(--app-border);
   background-color: var(--app-surface);
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 12px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   padding: 0;
   color: var(--app-text-secondary);
 }
@@ -295,57 +409,18 @@
 /* 重新布局指示器 */
 .resize-indicator {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-color: var(--app-overlay);
+  backdrop-filter: blur(6px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   z-index: 100;
-  font-size: 18px;
+  font-size: 15px;
   color: var(--app-text-secondary);
-  gap: 20px;
-  transition: background-color 0.3s ease;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-/* 主题特定的书本封面样式 */
-body.theme-light .book-cover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-body.theme-light .book-item:hover {
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-}
-
-body.theme-dark .book-cover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-body.theme-dark .book-item:hover {
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
-}
-
-body.theme-sepia .book-cover {
-  box-shadow: 0 4px 12px rgba(139, 115, 85, 0.2);
-  border: 1px solid rgba(139, 115, 85, 0.15);
-}
-
-body.theme-sepia .book-item:hover {
-  box-shadow: 0 8px 16px rgba(139, 115, 85, 0.15);
+  gap: 14px;
+  transition: background-color 0.25s ease;
 }
 
 /* 搜索相关样式 */
@@ -362,28 +437,42 @@ body.theme-sepia .book-item:hover {
   position: relative;
   display: flex;
   align-items: center;
+  gap: 8px;
+  min-width: 280px;
+  padding: 0 10px;
   background-color: var(--app-background);
   border: 1px solid var(--app-border);
-  border-radius: 6px;
-  padding: 4px 8px;
-  transition: all 0.3s ease;
-  min-width: 250px;
+  border-radius: 999px;
+  box-shadow: var(--app-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .search-input-wrapper:focus-within {
   border-color: var(--app-accent);
-  box-shadow: 0 0 0 2px var(--app-accent-light);
+  background-color: var(--app-surface);
+  box-shadow: 0 0 0 3px var(--app-accent-light);
+}
+
+.search-input-icon {
+  flex-shrink: 0;
+  color: var(--app-text-disabled);
+}
+
+.search-input-wrapper:focus-within .search-input-icon {
+  color: var(--app-accent);
 }
 
 .search-input {
+  flex: 1;
   background: transparent;
   border: none;
   outline: none;
-  padding: 6px 8px;
-  color: var(--app-text-primary);
+  padding: 8px 0;
+  color: var(--app-text-color);
   font-size: 14px;
   width: 100%;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
 .search-input::placeholder {
@@ -391,20 +480,37 @@ body.theme-sepia .book-item:hover {
 }
 
 .clear-search-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 3px;
-  color: var(--app-text-secondary);
-  transition: all 0.3s ease;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 999px;
+  color: var(--app-text-secondary);
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .clear-search-button:hover {
-  background-color: var(--app-surface);
-  color: var(--app-text-primary);
+  background-color: var(--app-accent-light);
+  color: var(--app-accent);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }

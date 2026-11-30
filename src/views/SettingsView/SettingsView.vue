@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue";
-import { Close, Check } from "@element-plus/icons-vue";
+import { Check } from "@element-plus/icons-vue";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { invoke } from "@tauri-apps/api/core";
+import WindowControl from "../../components/windowControl.vue";
 import type { ReaderStyle } from "../../types/model";
 import { themeManager, type Theme } from "../../utils/themeManager";
+import { platform } from "../../utils/platform";
 
 // 字体设置
 const fontFamily = ref("");
 const fontSize = ref(0);
 const lineHeight = ref(0);
 const theme = ref<Theme>("light");
+const appWindow = getCurrentWindow();
 
 // 可选字体列表
 const fontOptions = [
@@ -40,9 +43,7 @@ const saveAndClose = async () => {
 
 // 关闭窗口不保存
 const closeWindow = async () => {
-  // 获取当前窗口并关闭它
-  const currentWindow = getCurrentWindow();
-  await currentWindow.close();
+  await appWindow.close();
 };
 
 // 保存阅读器样式
@@ -113,19 +114,12 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="settings-container">
+  <div class="settings-container" :class="`platform-${platform}`">
     <!-- 自定义标题栏 -->
-    <div class="settings-header">
-      <div class="title">阅读设置</div>
-      <div class="window-controls">
-        <button
-          class="window-control-button close-button"
-          @click="closeWindow"
-          title="关闭"
-        >
-          <el-icon :size="16"><Close /></el-icon>
-        </button>
-      </div>
+    <div class="settings-header" data-tauri-drag-region>
+      <div class="title" data-tauri-drag-region>阅读设置</div>
+      <!-- macOS 使用左侧红绿灯，Windows/Linux 使用右侧控制按钮 -->
+      <WindowControl :appWindow="appWindow" />
     </div>
     <!-- 设置内容 -->
     <div class="settings-content">

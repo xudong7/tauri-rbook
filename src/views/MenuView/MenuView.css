@@ -18,21 +18,25 @@
   height: 48px;
   z-index: 100;
   flex-shrink: 0;
-  -webkit-app-region: drag;
   transition: all 0.3s ease;
   position: relative;
+}
+
+/* macOS: leave room for native traffic lights at the top-left. */
+.platform-macos .menu-toolbar {
+  padding-left: 84px;
+}
+
+/* Windows/Linux: caption buttons sit flush with the right edge. */
+.platform-windows .menu-toolbar,
+.platform-linux .menu-toolbar {
+  padding-right: 0;
 }
 
 .left-controls {
   display: flex;
   align-items: center;
   gap: 16px;
-  -webkit-app-region: no-drag;
-}
-
-.window-controls {
-  display: flex;
-  gap: 8px;
   -webkit-app-region: no-drag;
 }
 
@@ -49,26 +53,6 @@
 .icon-button:hover {
   background-color: var(--app-surface);
   color: var(--app-accent);
-}
-
-.window-control-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
-  color: var(--app-text-secondary);
-  transition: all 0.3s ease;
-}
-
-.window-control-button:hover {
-  background-color: var(--app-surface);
-  color: var(--app-accent);
-}
-
-.close-button:hover {
-  background-color: var(--app-danger);
-  color: white;
 }
 
 .main-container {

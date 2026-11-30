@@ -17,12 +17,23 @@
   padding: 8px 16px;
   background-color: var(--app-surface);
   color: var(--app-text-color);
-  -webkit-app-region: drag; /* 让标题栏可拖动 */
   border-bottom: 1px solid var(--app-border);
   height: 48px;
   z-index: 100;
   flex-shrink: 0;
   transition: all 0.3s ease;
+  position: relative;
+}
+
+/* macOS: leave room for native traffic lights at the top-left. */
+.platform-macos .settings-header {
+  padding-left: 84px;
+}
+
+/* Windows/Linux: caption buttons sit flush with the right edge. */
+.platform-windows .settings-header,
+.platform-linux .settings-header {
+  padding-right: 0;
 }
 
 .title {
@@ -30,35 +41,6 @@
   font-weight: 500;
   color: var(--app-text-color);
   transition: color 0.3s ease;
-}
-
-.window-controls {
-  display: flex;
-  -webkit-app-region: no-drag; /* 控制按钮不可拖动 */
-}
-
-.window-control-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
-  color: var(--app-text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 4px;
-  transition: all 0.2s ease;
-}
-
-.window-control-button:hover {
-  background-color: var(--app-surface);
-  color: var(--app-accent);
-}
-
-.close-button:hover {
-  background-color: var(--app-danger);
-  color: white;
 }
 
 /* 设置内容区域 */

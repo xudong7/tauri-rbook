@@ -8,6 +8,7 @@ import { readFile } from "@tauri-apps/plugin-fs";
 import { createSettingsWindow } from "../../utils/settingsWindow"; // Adjust the import path as necessary
 import WindowControl from "../../components/windowControl.vue";
 import { themeManager, type Theme } from "../../utils/themeManager";
+import { platform } from "../../utils/platform";
 const router = useRouter();
 import {
   Upload,
@@ -152,7 +153,7 @@ const bookItemStyle = computed(() => {
 // 点击设置按钮时，打开设置窗口
 const openSettingWindow = async () => {
   try {
-    createSettingsWindow();
+    await createSettingsWindow();
   } catch (error) {
     console.error("打开设置窗口失败:", error);
   }
@@ -405,15 +406,15 @@ const openBook = async (filePath: string) => {
 </script>
 
 <template>
-  <div class="menu-container">
+  <div class="menu-container" :class="`platform-${platform}`">
     <!-- 重新布局指示器 -->
     <div class="resize-indicator" v-if="resizeTimeout !== null">
       <div class="loading-spinner large"></div>
       <div>正在调整布局...</div>
     </div>
     <!-- Toolbar -->
-    <div class="menu-toolbar">
-      <div class="left-controls">
+    <div class="menu-toolbar" data-tauri-drag-region>
+      <div class="left-controls" data-tauri-drag-region>
         <button
           class="icon-button"
           @click="uploadEpub"

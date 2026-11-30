@@ -15,6 +15,7 @@ import type {
 } from "../../types/model";
 import { themeManager, type Theme } from "../../utils/themeManager";
 import { getBookContentTheme } from "../../utils/bookContentThemes";
+import { platform } from "../../utils/platform";
 import {
   ArrowLeft,
   ArrowRight,
@@ -623,9 +624,9 @@ const applyReaderStyle = () => {
 </script>
 
 <template>
-  <div class="reader-container">
-    <div class="reader-toolbar">
-      <div class="left-controls">
+  <div class="reader-container" :class="`platform-${platform}`">
+    <div class="reader-toolbar" data-tauri-drag-region>
+      <div class="left-controls" data-tauri-drag-region>
         <button @click="backToMenu" class="icon-button">
           <el-icon :size="20"><ArrowLeft /></el-icon>
         </button>
@@ -651,8 +652,14 @@ const applyReaderStyle = () => {
           </el-icon>
         </button>
       </div>
-      <div class="book-info" v-if="bookMetadata.title">
-        <div class="book-title">{{ bookMetadata.title }}</div>
+      <div
+        class="book-info"
+        v-if="bookMetadata.title"
+        data-tauri-drag-region
+      >
+        <div class="book-title" data-tauri-drag-region>
+          {{ bookMetadata.title }}
+        </div>
         <!-- <div class="book-page-info">{{ currentPage }} / {{ totalPages }}</div> -->
       </div>
 

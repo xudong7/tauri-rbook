@@ -18,8 +18,19 @@
   height: 48px;
   z-index: 100;
   flex-shrink: 0;
-  -webkit-app-region: drag;
   transition: all 0.3s ease;
+  position: relative;
+}
+
+/* macOS: leave room for native traffic lights at the top-left. */
+.platform-macos .reader-toolbar {
+  padding-left: 84px;
+}
+
+/* Windows/Linux: caption buttons sit flush with the right edge. */
+.platform-windows .reader-toolbar,
+.platform-linux .reader-toolbar {
+  padding-right: 0;
 }
 
 .left-controls {

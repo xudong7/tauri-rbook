@@ -596,8 +596,39 @@ const applyReaderStyle = () => {
   // 获取当前主题的内容颜色样式
   const contentTheme = getBookContentTheme(currentTheme.value);
 
+  // 约束 EPUB 中的图片/SVG/MathML，防止公式或插图以异常大小溢出页面。
+  const mediaStyle = {
+    img: {
+      "max-width": "100% !important",
+      "max-height": "100vh !important",
+      "height": "auto !important",
+    },
+    svg: {
+      "max-width": "100% !important",
+      "max-height": "100vh !important",
+      "height": "auto !important",
+    },
+    math: {
+      "font-size": "1em !important",
+      "max-width": "100% !important",
+    },
+    "math *": {
+      "font-size": "inherit !important",
+    },
+    ".math, .math *": {
+      "font-size": "1em !important",
+    },
+    ".MathJax, .MathJax *": {
+      "font-size": "1em !important",
+    },
+    ".katex, .katex *": {
+      "font-size": "1em !important",
+    },
+  };
+
   // 合并字体样式和主题颜色样式
   const mergedStyle = {
+    ...mediaStyle,
     body: {
       "font-family": `"${readerStyle.value.font_family}", sans-serif !important`,
       "font-size": `${readerStyle.value.font_size}px !important`,

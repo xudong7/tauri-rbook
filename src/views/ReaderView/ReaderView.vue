@@ -155,6 +155,14 @@ const setupRendition = (): boolean => {
 
   // 创建渲染器并显示
   rendition.value = book.value.renderTo(epubViewerRef.value, GLOBAL_OPTIONS);
+
+  // 在 EPUB iframe 内部直接监听键盘，确保可以阻止默认滚动行为。
+  rendition.value.hooks.content.register((contents: any) => {
+    contents.document.addEventListener("keydown", handleKeydown, {
+      passive: false,
+    });
+  });
+
   rendition.value.display();
 
   // 应用阅读器样式
@@ -330,6 +338,63 @@ const prevPage = () => {
 const nextPage = () => {
   if (rendition.value) {
     rendition.value.next();
+  }
+};
+
+/**
+ * 判断键盘事件是否来自可编辑控件，避免拦截输入。
+ */
+const isEditableTarget = (target: EventTarget | null): boolean => {
+  const element = target as HTMLElement | null;
+  if (!element) return false;
+
+  const tagName = element.tagName?.toLowerCase();
+  return (
+    tagName === "input" ||
+    tagName === "textarea" ||
+    tagName === "select" ||
+    tagName === "button" ||
+    element.isContentEditable === true
+  );
+};
+
+/**
+ * 键盘翻页：方向键 / PageUp / PageDown / 空格。
+ * 同时监听父窗口和 EPUB iframe 内的 keydown。
+ */
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.defaultPrevented || event.isComposing) return;
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  if (isEditableTarget(event.target)) return;
+
+  let handled = true;
+
+  switch (event.key) {
+    case "ArrowRight":
+    case "ArrowDown":
+    case "PageDown":
+      nextPage();
+      break;
+    case "ArrowLeft":
+    case "ArrowUp":
+    case "PageUp":
+      prevPage();
+      break;
+    case " ":
+    case "Spacebar":
+      if (event.shiftKey) {
+        prevPage();
+      } else {
+        nextPage();
+      }
+      break;
+    default:
+      handled = false;
+  }
+
+  if (handled) {
+    event.preventDefault();
+    event.stopPropagation();
   }
 };
 
@@ -545,11 +610,13 @@ onMounted(async () => {
 
   // 添加窗口大小变化监听
   window.addEventListener("resize", handleWindowResize);
+  window.addEventListener("keydown", handleKeydown);
 });
 
 onBeforeUnmount(() => {
   // 移除窗口大小变化监听
   window.removeEventListener("resize", handleWindowResize);
+  window.removeEventListener("keydown", handleKeydown);
 
   // 清理防抖定时器
   if (resizeTimeout.value !== null) {

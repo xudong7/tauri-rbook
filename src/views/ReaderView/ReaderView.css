@@ -4,8 +4,8 @@
   height: 100vh;
   background-color: var(--app-background);
   overflow: hidden;
-  max-height: 100vh; /* 确保不超出视口高度 */
-  transition: background-color 0.3s ease;
+  max-height: 100vh;
+  transition: background-color 0.25s ease;
 }
 
 .reader-toolbar {
@@ -15,32 +15,59 @@
   padding: 8px 16px;
   background-color: var(--app-surface);
   border-bottom: 1px solid var(--app-border);
+  box-shadow: var(--app-toolbar-shadow);
   height: 48px;
   z-index: 100;
   flex-shrink: 0;
-  -webkit-app-region: drag;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+/* macOS: leave room for the traffic lights at the top-left. */
+.platform-macos .reader-toolbar {
+  padding-left: 84px;
+}
+
+/* Windows/Linux: caption buttons sit flush with the right edge. */
+.platform-windows .reader-toolbar,
+.platform-linux .reader-toolbar {
+  padding-right: 0;
 }
 
 .left-controls {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   -webkit-app-region: no-drag;
 }
 
 .icon-button {
-  background: none;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: none;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
+  padding: 0;
+  border-radius: 10px;
   color: var(--app-text-secondary);
-  transition: all 0.3s ease;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .icon-button:hover {
-  background-color: var(--app-surface);
+  background-color: var(--app-accent-light);
+  color: var(--app-accent);
+}
+
+.icon-button:active {
+  transform: scale(0.94);
+}
+
+.icon-button.active {
+  background-color: var(--app-accent-light);
   color: var(--app-accent);
 }
 
@@ -49,21 +76,28 @@
   flex-direction: column;
   align-items: center;
   margin: 0 auto;
+  padding: 0 20px;
+  max-width: 52vw;
   -webkit-app-region: no-drag;
 }
 
 .book-title {
-  font-size: 16px;
-  font-weight: 500;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--app-text-color);
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .book-page-info {
   font-size: 12px;
   color: var(--app-text-secondary);
-  margin-top: 4px;
-  transition: color 0.3s ease;
+  margin-top: 2px;
+  transition: color 0.25s ease;
 }
 
 .epub-container {
@@ -76,19 +110,16 @@
   max-height: 100%;
   gap: 0;
   position: relative;
+  background-color: var(--app-background);
 }
 
 /* 添加当鼠标不悬停时淡入淡出效果 */
 .epub-container:hover .page-button-side:not(:disabled) {
-  opacity: 0.8;
+  opacity: 0.92;
 }
 
 .epub-container .page-button-side:not(:hover):not(:disabled) {
-  opacity: 0.1;
-}
-
-.two-column-layout:hover {
-  opacity: 0.8;
+  opacity: 0.18;
 }
 
 #epub-viewer {
@@ -103,64 +134,34 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(248, 249, 250, 0.95) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-  opacity: 0;
-  backdrop-filter: blur(20px) saturate(180%);
-  color: #495057;
-  font-size: 20px;
-}
-
-.page-button-side::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
   border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    rgba(64, 158, 255, 0.1) 0%,
-    rgba(64, 158, 255, 0.05) 100%
-  );
-  transform: translate(-50%, -50%);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  z-index: -1;
-}
-
-.page-button-side:hover::before {
-  width: 100%;
-  height: 100%;
+  border: 1px solid var(--app-border);
+  background-color: var(--app-surface);
+  box-shadow: var(--app-shadow-md);
+  color: var(--app-text-secondary);
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .page-button-side:hover {
   opacity: 1 !important;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(248, 249, 250, 0.98) 100%
-  );
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
-  transform: translateY(-50%) scale(1.1);
-  color: #409eff;
+  background-color: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-text);
+  box-shadow: var(--app-shadow-lg);
+  transform: translateY(-50%) scale(1.06);
 }
 
 .page-button-side:active {
-  transform: translateY(-50%) scale(1.05);
+  transform: translateY(-50%) scale(0.98);
   transition-duration: 0.1s;
 }
 
@@ -168,24 +169,21 @@
   opacity: 0 !important;
   cursor: not-allowed;
   box-shadow: none;
-  transform: translateY(-50%) scale(0.8);
+  transform: translateY(-50%) scale(0.9);
   pointer-events: none;
 }
 
 .prev-button-side {
-  left: 10px;
+  left: 16px;
 }
 
 .next-button-side {
-  right: 10px;
+  right: 16px;
 }
 
 /* Animations */
 @keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
+  to {
     transform: rotate(360deg);
   }
 }

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Close } from "@element-plus/icons-vue";
 import type { TocItem } from "../types/model";
 
 const props = defineProps<{
@@ -167,14 +168,22 @@ const navigateToChapter = (href: string) => {
   <!-- 目录面板 -->
   <Transition name="slide-fade">
     <div class="toc-panel" v-if="showToc">
-      <!--
-        <div class="toc-header">
+      <div class="toc-header">
+        <div class="toc-heading">
           <span class="toc-title">目录</span>
-          <button class="close-toc" @click="toggleToc">
-            <el-icon :size="20"><Close /></el-icon>
-          </button>
+          <span v-if="tableOfContents.length" class="toc-count">
+            {{ tableOfContents.length }}
+          </span>
         </div>
-      -->
+        <button
+          class="panel-close"
+          @click="emit('toggleToc')"
+          title="关闭目录"
+          aria-label="关闭目录"
+        >
+          <el-icon :size="16"><Close /></el-icon>
+        </button>
+      </div>
       <div class="toc-content">
         <div
           v-for="(item, index) in tableOfContents"
@@ -225,21 +234,23 @@ const navigateToChapter = (href: string) => {
   position: fixed;
   top: 48px;
   left: 0;
-  width: 300px;
+  width: 320px;
   height: calc(100vh - 48px);
   background-color: var(--app-background);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-lg);
   z-index: 1000;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Slide-fade transition */
 .slide-fade-enter-active,
 .slide-fade-leave-active {
-  transition: all 0.3s ease-out;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
 }
 
 .slide-fade-enter-from,
@@ -252,60 +263,98 @@ const navigateToChapter = (href: string) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px;
+  padding: 16px 16px 12px;
   border-bottom: 1px solid var(--app-border);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease;
+}
+
+.toc-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .toc-title {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--app-text-color);
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
-.close-toc {
-  background: none;
+.toc-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-close {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: none;
   cursor: pointer;
   color: var(--app-text-secondary);
-  padding: 4px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  padding: 0;
+  border-radius: 8px;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.close-toc:hover {
-  background-color: var(--app-surface);
+.panel-close:hover {
+  background-color: var(--app-accent-light);
   color: var(--app-accent);
 }
 
 .toc-content {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 8px 10px 18px;
 }
 
 .toc-item {
-  margin-bottom: 12px;
+  margin-bottom: 2px;
 }
 
 .toc-subitems {
-  margin-top: 8px;
-  margin-bottom: 8px;
+  margin: 2px 0 4px;
 }
 
 .toc-link {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
   color: var(--app-text-secondary);
   text-decoration: none;
-  font-size: 14px;
-  display: block;
-  padding: 8px 12px;
-  border-radius: 4px;
-  transition: all 0.2s;
+  font-size: 13.5px;
+  line-height: 1.5;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .toc-link:hover {
-  background-color: var(--app-surface);
+  background-color: var(--app-accent-light);
   color: var(--app-accent);
+}
+
+.toc-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toc-content::-webkit-scrollbar-thumb {
+  background: var(--app-scrollbar-thumb);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
 }
 </style>

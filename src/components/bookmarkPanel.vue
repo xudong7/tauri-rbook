@@ -257,17 +257,29 @@ const toggleCurrentPageBookmark = async () => {
   <!-- 书签面板 -->
   <Transition name="slide-fade">
     <div class="bookmark-panel" v-if="showBookmarks">
-      <!--
-        <div class="bookmark-header">
+      <div class="bookmark-header">
+        <div class="bookmark-heading">
           <span class="bookmark-title">书签</span>
-          <button class="close-bookmark" @click="toggleBookmarks">
-            <el-icon :size="20"><Close /></el-icon>
-          </button>
+          <span v-if="bookmarks.list.length" class="bookmark-count">
+            {{ bookmarks.list.length }}
+          </span>
         </div>
-      -->
+        <button
+          class="panel-close"
+          @click="emit('toggleBookmarks')"
+          title="关闭书签"
+          aria-label="关闭书签"
+        >
+          <el-icon :size="16"><Close /></el-icon>
+        </button>
+      </div>
       <div class="bookmark-content">
         <div v-if="bookmarks.list.length === 0" class="no-bookmarks">
-          暂无书签，点击下方按钮添加书签
+          <div class="no-bookmarks-icon">
+            <el-icon :size="30"><Star /></el-icon>
+          </div>
+          <p>还没有书签</p>
+          <span>点击下方按钮，把当前页加入书签</span>
         </div>
         <div v-else>
           <div
@@ -276,7 +288,7 @@ const toggleCurrentPageBookmark = async () => {
             class="bookmark-item"
           >
             <div class="bookmark-info">
-              <span class="bookmark-page">第 {{ mark.page + 1 }} 页</span>
+              <span class="bookmark-page">章节 {{ mark.page + 1 }}</span>
               <div class="bookmark-content-text">
                 {{ mark.content || "暂无备注" }}
               </div>
@@ -333,21 +345,23 @@ const toggleCurrentPageBookmark = async () => {
   position: fixed;
   top: 48px;
   left: 0;
-  width: 300px;
+  width: 320px;
   height: calc(100vh - 48px);
   background-color: var(--app-background);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  border-right: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-lg);
   z-index: 1000;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Slide-fade transition */
 .slide-fade-enter-active,
 .slide-fade-leave-active {
-  transition: all 0.3s ease-out;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
 }
 
 .slide-fade-enter-from,
@@ -360,37 +374,64 @@ const toggleCurrentPageBookmark = async () => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px;
+  padding: 16px 16px 12px;
   border-bottom: 1px solid var(--app-border);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease;
+}
+
+.bookmark-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .bookmark-title {
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--app-text-color);
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
-.close-bookmark {
-  background: none;
+.bookmark-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-close {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: none;
   cursor: pointer;
   color: var(--app-text-secondary);
-  padding: 4px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  padding: 0;
+  border-radius: 8px;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.close-bookmark:hover {
-  background-color: var(--app-surface);
+.panel-close:hover {
+  background-color: var(--app-accent-light);
   color: var(--app-accent);
 }
 
 .bookmark-content {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 10px;
   scrollbar-width: thin;
   scrollbar-color: var(--app-scrollbar-thumb) var(--app-scrollbar-track);
 }
@@ -399,134 +440,184 @@ const toggleCurrentPageBookmark = async () => {
   width: 6px;
 }
 
-.bookmark-content::-webkit-scrollbar-track {
-  background: var(--app-scrollbar-track);
-  border-radius: 10px;
-}
-
 .bookmark-content::-webkit-scrollbar-thumb {
   background: var(--app-scrollbar-thumb);
-  border-radius: 10px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
 }
 
 .bookmark-content::-webkit-scrollbar-thumb:hover {
   background: var(--app-scrollbar-thumb-hover);
+  background-clip: padding-box;
 }
 
 .bookmark-item {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--app-border);
-  transition: border-color 0.3s ease;
+  padding: 12px;
+  margin-bottom: 6px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background-color: var(--app-surface);
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.bookmark-item:hover {
+  border-color: var(--app-accent-border);
+  box-shadow: var(--app-shadow-sm);
 }
 
 .bookmark-info {
   flex: 1;
-  margin-right: 10px;
+  min-width: 0;
+  margin-right: 8px;
 }
 
 .bookmark-page {
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--app-accent-light);
+  color: var(--app-accent);
+  font-size: 11.5px;
   font-weight: 500;
-  color: var(--app-text-color);
-  margin-bottom: 4px;
-  transition: color 0.3s ease;
+  margin-bottom: 6px;
+  transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 .bookmark-content-text {
   font-size: 13px;
   color: var(--app-text-secondary);
-  margin-top: 4px;
+  margin-top: 2px;
   word-break: break-word;
-  line-height: 1.4;
+  line-height: 1.5;
   max-height: 80px;
   overflow-y: auto;
-  padding-left: 2px;
   scrollbar-width: thin;
   scrollbar-color: var(--app-scrollbar-thumb) var(--app-scrollbar-track);
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .bookmark-content-text::-webkit-scrollbar {
   width: 4px;
 }
 
-.bookmark-content-text::-webkit-scrollbar-track {
-  background: var(--app-scrollbar-track);
-}
-
 .bookmark-content-text::-webkit-scrollbar-thumb {
   background: var(--app-scrollbar-thumb);
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 .bookmark-actions {
   display: flex;
-  gap: 8px;
+  gap: 2px;
   align-self: flex-start;
-  margin-top: 2px;
+  margin-top: -2px;
 }
 
 .goto-bookmark,
 .remove-bookmark,
 .edit-bookmark {
-  background: none;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: none;
   cursor: pointer;
   color: var(--app-text-secondary);
-  padding: 4px;
-  border-radius: 4px;
-  transition: all 0.3s ease;
+  padding: 0;
+  border-radius: 7px;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .goto-bookmark:hover {
-  background-color: var(--app-surface);
+  background-color: var(--app-accent-light);
   color: var(--app-accent);
 }
 
 .edit-bookmark:hover {
-  background-color: var(--app-surface);
+  background-color: var(--app-accent-light);
   color: var(--app-success);
 }
 
 .remove-bookmark:hover {
-  background-color: var(--app-surface);
+  background-color: var(--app-accent-light);
   color: var(--app-danger);
 }
 
 .no-bookmarks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   color: var(--app-text-secondary);
-  padding: 20px 0;
-  transition: color 0.3s ease;
+  padding: 40px 20px;
+  min-height: 240px;
+  transition: color 0.25s ease;
+}
+
+.no-bookmarks-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 20px;
+  color: var(--app-accent);
+  background-color: var(--app-accent-light);
+  border: 1px solid var(--app-accent-border);
+}
+
+.no-bookmarks p {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--app-text-color);
+}
+
+.no-bookmarks span {
+  font-size: 12.5px;
+  line-height: 1.6;
 }
 
 .bookmark-footer {
-  padding: 16px;
+  padding: 12px;
   border-top: 1px solid var(--app-border);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease;
 }
 
 .bookmark-action-button {
   width: 100%;
-  padding: 8px 16px;
-  background-color: var(--app-accent-light);
-  color: var(--app-accent);
-  border: 1px solid var(--app-accent-border);
-  border-radius: 4px;
+  min-height: 40px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-hover));
+  color: var(--app-accent-text);
+  border: none;
+  border-radius: 10px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 6px 16px var(--app-accent-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .bookmark-action-button:hover {
-  background-color: var(--app-accent);
-  color: var(--app-accent-text);
-  border-color: var(--app-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px var(--app-accent-shadow-hover);
+}
+
+.bookmark-action-button:active {
+  transform: translateY(0) scale(0.99);
 }
 </style>

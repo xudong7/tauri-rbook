@@ -21,32 +21,32 @@ export interface BookContentThemeStyle {
  */
 const lightThemeStyle: BookContentThemeStyle = {
   body: {
-    "background-color": "#ffffff !important",
-    color: "#333333 !important",
+    "background-color": "#fbfcff !important",
+    color: "#1f2430 !important",
   },
   p: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   h1: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   h2: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   h3: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   h4: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   h5: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   h6: {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
   "*": {
-    color: "#333333 !important",
+    color: "#1f2430 !important",
   },
 };
 
@@ -55,32 +55,32 @@ const lightThemeStyle: BookContentThemeStyle = {
  */
 const darkThemeStyle: BookContentThemeStyle = {
   body: {
-    "background-color": "#1a1a1a !important",
-    color: "#e0e0e0 !important",
+    "background-color": "#14161b !important",
+    color: "#e8eaf0 !important",
   },
   p: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   h1: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   h2: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   h3: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   h4: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   h5: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   h6: {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
   "*": {
-    color: "#e0e0e0 !important",
+    color: "#e8eaf0 !important",
   },
 };
 
@@ -89,32 +89,32 @@ const darkThemeStyle: BookContentThemeStyle = {
  */
 const sepiaThemeStyle: BookContentThemeStyle = {
   body: {
-    "background-color": "#f7f3e9 !important",
-    color: "#5c4b37 !important",
+    "background-color": "#f3eee3 !important",
+    color: "#3f372a !important",
   },
   p: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   h1: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   h2: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   h3: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   h4: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   h5: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   h6: {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
   "*": {
-    color: "#5c4b37 !important",
+    color: "#3f372a !important",
   },
 };
 

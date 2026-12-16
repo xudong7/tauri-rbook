@@ -4,10 +4,10 @@
   height: 100vh;
   background-color: var(--app-background);
   color: var(--app-text-color);
-  font-family: "Microsoft YaHei", sans-serif;
+  font-family: inherit;
   overflow: hidden;
   max-height: 100vh;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .settings-header {
@@ -17,101 +17,110 @@
   padding: 8px 16px;
   background-color: var(--app-surface);
   color: var(--app-text-color);
-  -webkit-app-region: drag; /* 让标题栏可拖动 */
   border-bottom: 1px solid var(--app-border);
+  box-shadow: var(--app-toolbar-shadow);
   height: 48px;
   z-index: 100;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  position: relative;
+}
+
+/* macOS: leave room for the traffic lights at the top-left. */
+.platform-macos .settings-header {
+  padding-left: 84px;
+}
+
+/* Windows/Linux: caption buttons sit flush with the right edge. */
+.platform-windows .settings-header,
+.platform-linux .settings-header {
+  padding-right: 0;
 }
 
 .title {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--app-text-color);
-  transition: color 0.3s ease;
-}
-
-.window-controls {
-  display: flex;
-  -webkit-app-region: no-drag; /* 控制按钮不可拖动 */
-}
-
-.window-control-button {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
-  color: var(--app-text-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 4px;
-  transition: all 0.2s ease;
-}
-
-.window-control-button:hover {
-  background-color: var(--app-surface);
-  color: var(--app-accent);
-}
-
-.close-button:hover {
-  background-color: var(--app-danger);
-  color: white;
+  transition: color 0.25s ease;
 }
 
 /* 设置内容区域 */
 .settings-content {
   flex: 1;
-  padding: 20px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
   overflow-y: auto;
   background-color: var(--app-background);
-  transition: background-color 0.3s ease;
+  transition: background-color 0.25s ease;
 }
 
 .settings-section {
   background-color: var(--app-surface);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--app-shadow-sm);
   border: 1px solid var(--app-border);
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.settings-section:hover {
+  box-shadow: var(--app-shadow-md);
 }
 
 .settings-section h3 {
-  margin-top: 0;
-  margin-bottom: 16px;
-  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 18px;
+  padding: 0;
+  font-size: 15px;
   color: var(--app-text-color);
-  font-weight: 500;
-  border-bottom: 1px solid var(--app-border);
-  padding-bottom: 8px;
-  transition: all 0.3s ease;
+  font-weight: 600;
+  border-bottom: none;
+  transition: color 0.25s ease;
+}
+
+.settings-section h3::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: var(--app-accent);
+  flex-shrink: 0;
 }
 
 .setting-item {
   margin-bottom: 16px;
   display: flex;
   align-items: center;
+  gap: 12px;
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
 }
 
 /* 样式预览特别处理，纵向排列 */
 .preview-item {
   flex-direction: column;
   align-items: flex-start;
+  gap: 8px;
 }
 
 .preview-item .setting-label {
-  margin-bottom: 8px;
+  margin-bottom: 0;
 }
 
 .setting-label {
-  flex: 0 0 80px;
-  font-size: 14px;
+  flex: 0 0 88px;
+  font-size: 13.5px;
   color: var(--app-text-secondary);
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 .setting-control {
@@ -126,55 +135,59 @@
 
 .setting-slider {
   flex: 1;
-  margin-right: 10px;
+  margin-right: 12px;
 }
 
 .slider-value {
-  min-width: 60px;
+  min-width: 64px;
   text-align: right;
-  font-size: 14px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--app-text-secondary);
-  transition: color 0.3s ease;
+  transition: color 0.25s ease;
 }
 
 /* 字体预览区域 */
 .font-preview {
   width: 100%;
-  padding: 16px;
+  padding: 16px 18px;
   background-color: var(--app-background);
   border: 1px solid var(--app-border);
-  border-radius: 4px;
-  margin-top: 8px;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  margin-top: 0;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
   overflow-y: auto;
   max-height: 150px;
   color: var(--app-text-color);
-  transition: all 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .font-preview p {
-  margin: 8px 0;
+  margin: 6px 0;
 }
 
 /* 主题预览区域 */
 .theme-preview {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 .theme-sample {
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  transition: all 0.3s ease;
-  max-width: 300px;
+  box-shadow: var(--app-shadow-sm);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  max-width: 320px;
 }
 
 .sample-header {
   padding: 12px 16px;
   background-color: var(--app-background);
   border-bottom: 1px solid var(--app-border);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 13.5px;
   color: var(--app-text-color);
 }
 
@@ -185,61 +198,75 @@
 }
 
 .sample-content p {
-  margin: 0 0 12px 0;
-  font-size: 14px;
+  margin: 0 0 12px;
+  font-size: 13.5px;
   color: var(--app-text-secondary);
 }
 
 .sample-button {
   background-color: var(--app-accent);
-  color: white;
+  color: var(--app-accent-text);
   border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
+  padding: 7px 14px;
+  border-radius: 8px;
   font-size: 12px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .sample-button:hover {
-  opacity: 0.8;
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 /* 特定主题样式 */
 .theme-sample.theme-light {
-  --app-background: #ffffff;
-  --app-surface: #f5f5f5;
-  --app-text-color: #303133;
-  --app-text-secondary: #606266;
-  --app-border: #e0e0e0;
-  --app-accent: #409eff;
+  --app-background: #f7f8fb;
+  --app-surface: #ffffff;
+  --app-text-color: #1f2430;
+  --app-text-secondary: #667085;
+  --app-border: #e6e8ef;
+  --app-accent: #4f7cff;
 }
 
 .theme-sample.theme-dark {
-  --app-background: #1a1a1a;
-  --app-surface: #2c2c2c;
-  --app-text-color: #e5e5e5;
-  --app-text-secondary: #b3b3b3;
-  --app-border: #404040;
-  --app-accent: #66b1ff;
+  --app-background: #14161b;
+  --app-surface: #1d2027;
+  --app-text-color: #e8eaf0;
+  --app-text-secondary: #9aa1b2;
+  --app-border: #2e323c;
+  --app-accent: #6690ff;
 }
 
 .theme-sample.theme-sepia {
-  --app-background: #f4f1ea;
-  --app-surface: #ebe5d6;
-  --app-text-color: #4a4a3a;
-  --app-text-secondary: #6a6a5a;
-  --app-border: #d4c5a9;
-  --app-accent: #8b7355;
+  --app-background: #f3eee3;
+  --app-surface: #fbf7ee;
+  --app-text-color: #3f372a;
+  --app-text-secondary: #7a6d58;
+  --app-border: #e0d6c3;
+  --app-accent: #9a7b4f;
 }
 
 /* 底部操作栏 */
 .settings-footer {
   display: flex;
-  justify-content: flex-end;
-  padding: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
   background-color: var(--app-surface);
   border-top: 1px solid var(--app-border);
-  gap: 10px;
-  transition: all 0.3s ease;
+  box-shadow: 0 -1px 0 var(--app-border);
+  gap: 12px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.settings-hint {
+  font-size: 12.5px;
+  color: var(--app-text-secondary);
+}
+
+.settings-footer :deep(.el-button) {
+  border-radius: 10px;
+  padding: 9px 18px;
+  font-weight: 500;
 }

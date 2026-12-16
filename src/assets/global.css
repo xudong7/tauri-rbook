@@ -1,87 +1,161 @@
 :root {
-  /* 全局CSS变量，用于主题控制 */
-  --app-background: #ffffff;
-  --app-surface: #f5f5f5;
-  --app-text-color: #303133;
-  --app-text-secondary: #606266;
-  --app-text-disabled: #c0c4cc;
-  --app-border: #e0e0e0;
-  --app-accent: #409eff;
+  /* 全局布局与主题变量 */
+  --app-background: #f7f8fb;
+  --app-surface: #ffffff;
+  --app-text-color: #1f2430;
+  --app-text-primary: var(--app-text-color);
+  --app-text-secondary: #667085;
+  --app-text-disabled: #a7adba;
+  --app-border: #e6e8ef;
+  --app-accent: #4f7cff;
   --app-accent-text: #ffffff;
-  --app-accent-light: #ecf5ff;
-  --app-accent-border: #d9ecff;
-  --app-accent-hover: #66b1ff;
-  --app-success: #67c23a;
-  --app-danger: #f56c6c;
-  --app-surface-disabled: #f7f7f7;
-  --app-scrollbar-track: #f5f5f5;
-  --app-scrollbar-thumb: #e0e0e0;
-  --app-scrollbar-thumb-hover: #d0d0d0;
-  --app-overlay: rgba(255, 255, 255, 0.8);
+  --app-accent-light: #eef2ff;
+  --app-accent-border: #d6e0ff;
+  --app-accent-hover: #3f6be8;
+  --app-success: #2f9e6f;
+  --app-danger: #e5484d;
+  --app-surface-disabled: #f1f3f7;
+  --app-scrollbar-track: transparent;
+  --app-scrollbar-thumb: #cfd4df;
+  --app-scrollbar-thumb-hover: #b6bdcc;
+  --app-overlay: rgba(247, 248, 251, 0.86);
+
+  --app-radius-sm: 8px;
+  --app-radius-md: 12px;
+  --app-radius-lg: 16px;
+  --app-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04),
+    0 1px 3px rgba(16, 24, 40, 0.06);
+  --app-shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --app-shadow-lg: 0 18px 48px rgba(16, 24, 40, 0.14);
+  --app-accent-shadow: rgba(79, 124, 255, 0.24);
+  --app-accent-shadow-hover: rgba(79, 124, 255, 0.3);
+  --app-toolbar-shadow: 0 1px 0 var(--app-border),
+    0 6px 20px rgba(16, 24, 40, 0.035);
+
+  /* Element Plus 颜色跟随主题 */
+  --el-color-primary: var(--app-accent);
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-text-color-primary: var(--app-text-color);
+  --el-text-color-regular: var(--app-text-secondary);
+  --el-border-color: var(--app-border);
+  --el-border-color-light: var(--app-border);
+  --el-border-color-lighter: var(--app-border);
+  --el-bg-color: var(--app-surface);
+  --el-bg-color-overlay: var(--app-surface);
+  --el-fill-color-blank: var(--app-surface);
 }
 
 /* 主题基础样式 */
 .theme-light {
-  --app-background: #ffffff;
-  --app-surface: #f5f5f5;
-  --app-text-color: #303133;
-  --app-text-secondary: #606266;
-  --app-text-disabled: #c0c4cc;
-  --app-border: #e0e0e0;
-  --app-accent: #409eff;
+  --app-background: #f7f8fb;
+  --app-surface: #ffffff;
+  --app-text-color: #1f2430;
+  --app-text-primary: var(--app-text-color);
+  --app-text-secondary: #667085;
+  --app-text-disabled: #a7adba;
+  --app-border: #e6e8ef;
+  --app-accent: #4f7cff;
   --app-accent-text: #ffffff;
-  --app-accent-light: #ecf5ff;
-  --app-accent-border: #d9ecff;
-  --app-accent-hover: #66b1ff;
-  --app-success: #67c23a;
-  --app-danger: #f56c6c;
-  --app-surface-disabled: #f7f7f7;
-  --app-scrollbar-track: #f5f5f5;
-  --app-scrollbar-thumb: #e0e0e0;
-  --app-scrollbar-thumb-hover: #d0d0d0;
-  --app-overlay: rgba(255, 255, 255, 0.8);
+  --app-accent-light: #eef2ff;
+  --app-accent-border: #d6e0ff;
+  --app-accent-hover: #3f6be8;
+  --app-success: #2f9e6f;
+  --app-danger: #e5484d;
+  --app-surface-disabled: #f1f3f7;
+  --app-scrollbar-track: transparent;
+  --app-scrollbar-thumb: #cfd4df;
+  --app-scrollbar-thumb-hover: #b6bdcc;
+  --app-overlay: rgba(247, 248, 251, 0.86);
+  --app-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04),
+    0 1px 3px rgba(16, 24, 40, 0.06);
+  --app-shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --app-shadow-lg: 0 18px 48px rgba(16, 24, 40, 0.14);
+  --app-accent-shadow: rgba(79, 124, 255, 0.24);
+  --app-accent-shadow-hover: rgba(79, 124, 255, 0.3);
+  --app-toolbar-shadow: 0 1px 0 var(--app-border),
+    0 6px 20px rgba(16, 24, 40, 0.035);
 }
 
 .theme-dark {
-  --app-background: #1a1a1a;
-  --app-surface: #2c2c2c;
-  --app-text-color: #e5e5e5;
-  --app-text-secondary: #b3b3b3;
-  --app-text-disabled: #666666;
-  --app-border: #404040;
-  --app-accent: #66b1ff;
+  --app-background: #14161b;
+  --app-surface: #1d2027;
+  --app-text-color: #e8eaf0;
+  --app-text-primary: var(--app-text-color);
+  --app-text-secondary: #9aa1b2;
+  --app-text-disabled: #5c6270;
+  --app-border: #2e323c;
+  --app-accent: #6690ff;
   --app-accent-text: #ffffff;
-  --app-accent-light: #1a2332;
-  --app-accent-border: #2d4a6b;
-  --app-accent-hover: #85c1ff;
-  --app-success: #85ce61;
-  --app-danger: #f78989;
-  --app-surface-disabled: #3c3c3c;
-  --app-scrollbar-track: #2c2c2c;
-  --app-scrollbar-thumb: #505050;
-  --app-scrollbar-thumb-hover: #707070;
-  --app-overlay: rgba(0, 0, 0, 0.8);
+  --app-accent-light: #232b3d;
+  --app-accent-border: #34456a;
+  --app-accent-hover: #82a4ff;
+  --app-success: #5ccf9a;
+  --app-danger: #ff7b81;
+  --app-surface-disabled: #262a33;
+  --app-scrollbar-track: transparent;
+  --app-scrollbar-thumb: #3a3f4b;
+  --app-scrollbar-thumb-hover: #4b5261;
+  --app-overlay: rgba(20, 22, 27, 0.86);
+  --app-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --app-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --app-shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.55);
+  --app-accent-shadow: rgba(102, 144, 255, 0.22);
+  --app-accent-shadow-hover: rgba(102, 144, 255, 0.3);
+  --app-toolbar-shadow: 0 1px 0 var(--app-border),
+    0 6px 24px rgba(0, 0, 0, 0.25);
+
+  --el-bg-color: var(--app-surface);
+  --el-bg-color-overlay: #23262e;
+  --el-fill-color-blank: var(--app-surface);
+  --el-fill-color-light: #262a33;
+  --el-fill-color-lighter: #2a2e38;
+  --el-text-color-primary: var(--app-text-color);
+  --el-text-color-regular: var(--app-text-secondary);
+  --el-border-color: var(--app-border);
+  --el-border-color-light: var(--app-border);
+  --el-border-color-lighter: var(--app-border);
+  --el-mask-color: rgba(0, 0, 0, 0.65);
 }
 
 .theme-sepia {
-  --app-background: #f4f1ea;
-  --app-surface: #ebe5d6;
-  --app-text-color: #4a4a3a;
-  --app-text-secondary: #6a6a5a;
-  --app-text-disabled: #9a9a8a;
-  --app-border: #d4c5a9;
-  --app-accent: #8b7355;
+  --app-background: #f3eee3;
+  --app-surface: #fbf7ee;
+  --app-text-color: #3f372a;
+  --app-text-primary: var(--app-text-color);
+  --app-text-secondary: #7a6d58;
+  --app-text-disabled: #b3a78f;
+  --app-border: #e0d6c3;
+  --app-accent: #9a7b4f;
   --app-accent-text: #ffffff;
-  --app-accent-light: #f0ead9;
-  --app-accent-border: #c5a882;
-  --app-accent-hover: #a08569;
-  --app-success: #7a8c5a;
-  --app-danger: #c5705a;
-  --app-surface-disabled: #e0dbc8;
-  --app-scrollbar-track: #ebe5d6;
-  --app-scrollbar-thumb: #d4c5a9;
-  --app-scrollbar-thumb-hover: #c2b398;
-  --app-overlay: rgba(244, 241, 234, 0.9);
+  --app-accent-light: #f1e7d5;
+  --app-accent-border: #d8c4a2;
+  --app-accent-hover: #86683f;
+  --app-success: #6f8a58;
+  --app-danger: #c26a55;
+  --app-surface-disabled: #ece4d5;
+  --app-scrollbar-track: transparent;
+  --app-scrollbar-thumb: #d6c8ae;
+  --app-scrollbar-thumb-hover: #c4b394;
+  --app-overlay: rgba(243, 238, 227, 0.88);
+  --app-shadow-sm: 0 1px 2px rgba(90, 70, 40, 0.05),
+    0 1px 3px rgba(90, 70, 40, 0.08);
+  --app-shadow-md: 0 8px 24px rgba(90, 70, 40, 0.1);
+  --app-shadow-lg: 0 18px 48px rgba(90, 70, 40, 0.16);
+  --app-accent-shadow: rgba(154, 123, 79, 0.22);
+  --app-accent-shadow-hover: rgba(154, 123, 79, 0.3);
+  --app-toolbar-shadow: 0 1px 0 var(--app-border),
+    0 6px 20px rgba(90, 70, 40, 0.05);
+
+  --el-bg-color: var(--app-surface);
+  --el-bg-color-overlay: var(--app-surface);
+  --el-fill-color-blank: var(--app-surface);
+  --el-fill-color-light: #f3ecdf;
+  --el-text-color-primary: var(--app-text-color);
+  --el-text-color-regular: var(--app-text-secondary);
+  --el-border-color: var(--app-border);
+  --el-border-color-light: var(--app-border);
+  --el-border-color-lighter: var(--app-border);
 }
 
 * {
@@ -98,13 +172,39 @@ body {
 }
 
 body {
-  font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+  font-family: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", Arial,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--app-background);
   color: var(--app-text-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--app-accent);
+  color: var(--app-accent-text);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
 }
 
 .app-container {
@@ -113,27 +213,40 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background-color: var(--app-background);
 }
 
 /* 滚动条样式 */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--app-scrollbar-track);
-  border-radius: 4px;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--app-scrollbar-thumb);
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--app-scrollbar-thumb-hover);
+  background-clip: padding-box;
 }
 
-
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
